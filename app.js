@@ -45,6 +45,24 @@ app.use(express.json()); // parse JSON request bodies (for future POST/PUT to th
 app.use("/api", apiRoutes); // GET/POST-style JSON routes: /api/items, /api/items/:id, /api/search, /api/genres
 app.use("/", webRoutes); // GET + POST HTML routes: /, /items, /items/:id, /search (GET + POST)
 
+app.get("/health", async (req, res) => {
+  try {
+    await sequelize.authenticate();
+
+    res.status(200).json({
+      status: "ok",
+      database: "connected",
+      application: "MusicVerse"
+    });
+  } catch (err) {
+    res.status(500).json({
+      status: "error",
+      database: "unreachable",
+      message: err.message
+    });
+  }
+});
+
 // ---- 404 handler: no route matched this request at all ----
 // Content-negotiated: API callers get JSON, browsers get the EJS 404 page.
 app.use((req, res) => {
@@ -132,4 +150,8 @@ async function start() {
   });
 }
 
-start();
+if (process.env.VERCEL) {
+  module.exports = app;
+} else {
+  start();
+};

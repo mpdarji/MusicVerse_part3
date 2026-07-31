@@ -2,13 +2,13 @@
   "name": "musicverse-part3",
   "version": "1.1.0",
   "description": "WEB700 Project Part 3 (Complete) - MusicVerse: Express backend with full CRUD against a Neon/Postgres database (via Sequelize), JSON API, EJS views, insert/edit/delete forms, and a health endpoint",
-  "main": "server.js",
+  "main": "app.js",
   "scripts": {
-    "start": "node server.js",
-    "dev": "nodemon server.js",
-    "generate-data": "node generate-data.js",
-    "migrate": "node scripts/migrate.js"
-  },
+  "start": "node app.js",
+  "dev": "nodemon app.js",
+  "generate-data": "node generate-data.js",
+  "migrate": "node scripts/migrate.js"
+},
   "keywords": ["web700", "express", "musicverse", "spotify", "sequelize", "postgres", "neon"],
   "author": "Maharshi Darji, Om Surani",
   "license": "ISC",
